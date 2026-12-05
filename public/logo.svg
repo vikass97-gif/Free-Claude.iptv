@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f2c978;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d9a441;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f2813b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Icon -->
+  <g transform="translate(8,8)">
+    <rect x="0" y="0" width="56" height="56" rx="12" fill="url(#gold)"/>
+    <rect x="3" y="3" width="50" height="50" rx="9" fill="#070709"/>
+    <path d="M20 18 L36 28 L20 38 Z" fill="#d9a441"/>
+    <circle cx="40" cy="28" r="4" fill="#d9a441"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="76" y="34" font-family="Arial, sans-serif" font-weight="900" font-size="26" letter-spacing="2" fill="#ffffff">VELARIS</text>
+  <text x="76" y="58" font-family="Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="6" fill="#d9a441">STREAM</text>
+</svg>
