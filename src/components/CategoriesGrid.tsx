@@ -3,21 +3,13 @@ import Image from "next/image";
 import { CATEGORIES_DATA } from "@/lib/data";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-// Import local assets
-import usUkImg from "@/../public/assets/cat-us-uk.webp";
-import sportsImg from "@/../public/assets/cat-sports.webp";
-import moviesImg from "@/../public/assets/cat-movies.webp";
-import seriesImg from "@/../public/assets/cat-series.webp";
-import kidsImg from "@/../public/assets/cat-kids.webp";
-import intlImg from "@/../public/assets/cat-intl.webp";
-
-const categoryImages: Record<string, any> = {
-  "Live US & UK TV": usUkImg,
-  "Live Sports & PPV": sportsImg,
-  "Movies Vault (VOD)": moviesImg,
-  "Series & Binge Boxsets": seriesImg,
-  "Kids & Family": kidsImg,
-  "International Networks": intlImg,
+const categoryImages: Record<string, string> = {
+  "Live US & UK TV": "/assets/cat-us-uk.webp",
+  "Live Sports & PPV": "/assets/cat-sports.webp",
+  "Movies Vault (VOD)": "/assets/cat-movies.webp",
+  "Series & Binge Boxsets": "/assets/cat-series.webp",
+  "Kids & Family": "/assets/cat-kids.webp",
+  "International Networks": "/assets/cat-intl.webp",
 };
 
 export default function CategoriesGrid() {
@@ -43,13 +35,13 @@ export default function CategoriesGrid() {
         {/* Category Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {CATEGORIES_DATA.map((cat, idx) => {
-            const bgImage = categoryImages[cat.name] || intlImg;
+            const bgImage = categoryImages[cat.name] || "/assets/cat-intl.webp";
             return (
               <div
                 key={idx}
                 className="relative rounded-3xl overflow-hidden border border-white/10 hover:border-[#d9a441]/55 transition-all duration-500 group min-h-[320px] flex flex-col justify-end p-8"
               >
-                {/* Background Image with Dark Cinematic Gradient Overlay */}
+                {/* Background Image using next/image with absolute fill */}
                 <Image
                   src={bgImage}
                   alt={cat.name}
