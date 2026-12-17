@@ -1,14 +1,23 @@
 import Link from "next/link";
+import Image from "next/image";
 import { CATEGORIES_DATA } from "@/lib/data";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-const categoryImages: Record<string, string> = {
-  "Live US & UK TV": "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=800&q=80",
-  "Live Sports & PPV": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80",
-  "Movies Vault (VOD)": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
-  "Series & Binge Boxsets": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
-  "Kids & Family": "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80",
-  "International Networks": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=800&q=80",
+// Import local assets
+import usUkImg from "@/../public/assets/cat-us-uk.webp";
+import sportsImg from "@/../public/assets/cat-sports.webp";
+import moviesImg from "@/../public/assets/cat-movies.webp";
+import seriesImg from "@/../public/assets/cat-series.webp";
+import kidsImg from "@/../public/assets/cat-kids.webp";
+import intlImg from "@/../public/assets/cat-intl.webp";
+
+const categoryImages: Record<string, any> = {
+  "Live US & UK TV": usUkImg,
+  "Live Sports & PPV": sportsImg,
+  "Movies Vault (VOD)": moviesImg,
+  "Series & Binge Boxsets": seriesImg,
+  "Kids & Family": kidsImg,
+  "International Networks": intlImg,
 };
 
 export default function CategoriesGrid() {
@@ -34,16 +43,19 @@ export default function CategoriesGrid() {
         {/* Category Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {CATEGORIES_DATA.map((cat, idx) => {
-            const bgImage = categoryImages[cat.name] || "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=800&q=80";
+            const bgImage = categoryImages[cat.name] || intlImg;
             return (
               <div
                 key={idx}
                 className="relative rounded-3xl overflow-hidden border border-white/10 hover:border-[#d9a441]/55 transition-all duration-500 group min-h-[320px] flex flex-col justify-end p-8"
               >
                 {/* Background Image with Dark Cinematic Gradient Overlay */}
-                <div
-                  className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-40 group-hover:opacity-55"
-                  style={{ backgroundImage: `url(${bgImage})` }}
+                <Image
+                  src={bgImage}
+                  alt={cat.name}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-40 group-hover:opacity-55"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent" />
 

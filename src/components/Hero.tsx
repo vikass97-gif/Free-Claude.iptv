@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Play, Zap, Shield, Sparkles, Tv, Film, Trophy, Star, Volume2, Maximize2, Radio } from "lucide-react";
+import heroImage from "@/../public/assets/hero.webp";
 
 export default function Hero() {
   const trendingChannels = [
@@ -86,13 +87,11 @@ export default function Hero() {
             {/* Live Player Screen (2 cols on large screen) */}
             <div className="relative lg:col-span-2 h-[280px] sm:h-[400px] overflow-hidden bg-black group">
               <Image
-                src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1200&q=80"
+                src={heroImage}
                 alt="VelarisStream Premium 4K Movie Experience"
                 className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
                 priority
-                blurDataURL="data:image/svg+xml,%3Csvg viewBox='0 0 1200 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1200v800H0z' fill='%231e1e1e'/%3E%3C/svg%3E"
-                width={1200}
-                height={800}
+                sizes="(max-width: 1024px) 100vw, 66vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-black/30 to-black/40" />
 
