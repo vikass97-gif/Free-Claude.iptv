@@ -7,12 +7,13 @@ import { DEVICE_TYPES } from "@/lib/config";
 
 export default function PricingSection() {
   const [selectedDevice, setSelectedDevice] = useState(DEVICE_TYPES[0].name);
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "quarterly" | "annual">("annual");
 
   return (
     <section className="py-24 relative bg-glow" id="pricing">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass border border-[#d9a441]/30 text-[#d9a441] text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             Transparent Subscription Plans
@@ -20,12 +21,46 @@ export default function PricingSection() {
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
             Choose Your <span className="text-gradient-gold">Streaming Package</span>
           </h2>
-          <p className="text-base sm:text-lg text-white/70">
+          <p className="text-base sm:text-lg text-white/70 mb-8">
             Instant activation across all your devices. No contracts, no cancellation fees, and backed by 24/7 VIP support.
           </p>
 
+          {/* Billing Toggle Switch */}
+          <div className="inline-flex items-center p-1.5 rounded-2xl glass border border-white/10 mb-8">
+            <button
+              onClick={() => setBillingCycle("monthly")}
+              className={`px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+                billingCycle === "monthly"
+                  ? "bg-gradient-to-r from-[#d9a441] to-[#f2813b] text-[#070709] shadow-lg shadow-[#d9a441]/20"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              Monthly Billing
+            </button>
+            <button
+              onClick={() => setBillingCycle("quarterly")}
+              className={`px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+                billingCycle === "quarterly"
+                  ? "bg-gradient-to-r from-[#d9a441] to-[#f2813b] text-[#070709] shadow-lg shadow-[#d9a441]/20"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              3 Months (Save 30%)
+            </button>
+            <button
+              onClick={() => setBillingCycle("annual")}
+              className={`px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+                billingCycle === "annual"
+                  ? "bg-gradient-to-r from-[#d9a441] to-[#f2813b] text-[#070709] shadow-lg shadow-[#d9a441]/20"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              12 Months (Best Value)
+            </button>
+          </div>
+
           {/* Device Selector for WhatsApp */}
-          <div className="mt-8 max-w-md mx-auto glass p-4 rounded-2xl border border-white/10">
+          <div className="max-w-md mx-auto glass p-4 rounded-2xl border border-white/10">
             <label className="block text-xs font-semibold uppercase tracking-wider text-white/60 mb-2">
               Select Your Primary Device for Setup:
             </label>
