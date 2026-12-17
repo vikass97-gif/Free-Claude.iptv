@@ -86,8 +86,8 @@ export default function Hero() {
             {/* Live Player Screen (2 cols on large screen) */}
             <div className="relative lg:col-span-2 h-[280px] sm:h-[400px] overflow-hidden bg-black group">
               <Image
-                src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80"
-                alt="VelarisStream 4K Live Sports Stadium"
+                src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1200&q=80"
+                alt="VelarisStream Premium 4K Movie Experience"
                 className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
                 priority
                 blurDataURL="data:image/svg+xml,%3Csvg viewBox='0 0 1200 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1200v800H0z' fill='%231e1e1e'/%3E%3C/svg%3E"

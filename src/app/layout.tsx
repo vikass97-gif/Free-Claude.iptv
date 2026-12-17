@@ -32,7 +32,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta
-          http-equiv="Content-Security-Policy"
+          httpEquiv="Content-Security-Policy"
           content="script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'none';"
         />
       </head>

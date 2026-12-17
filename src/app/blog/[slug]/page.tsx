@@ -6,6 +6,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { createWhatsAppLink, SITE_CONFIG } from "@/lib/config";
 import Script from "next/script";
+import SchemaMarkup from "@/components/SchemaMarkup";
 
 export async function generateStaticParams() {
   return [
@@ -220,8 +221,35 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     ]
   };
 
+  const currentArticleData = {
+    "install-firestick": {
+      title: "How to Install IPTV on Amazon Firestick (The Expert Guide)",
+      description: "Learn the professional way to configure TiviMate and Smarters on your Firestick for maximum performance.",
+      datePublished: "2026-11-16",
+      dateModified: "2026-11-16",
+      image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80"
+    },
+    "optimize-buffering": {
+      title: "The Ultimate IPTV Troubleshooting Guide: Eliminate Buffering for Good",
+      description: "From ISP throttling to Wi-Fi channel interference, discover the real technical fixes to stop buffering.",
+      datePublished: "2026-11-16",
+      dateModified: "2026-11-16",
+      image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=1200&q=80"
+    },
+    "tivimate-vs-smarters": {
+      title: "TiviMate vs IPTV Smarters: Which App Should You Use?",
+      description: "A deep dive into the user experience, performance, and features of the two most popular IPTV players.",
+      datePublished: "2026-11-16",
+      dateModified: "2026-11-16",
+      image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=1200&q=80"
+    }
+  }[slug];
+
+  if (!currentArticleData) notFound();
+
   return (
     <main className="relative pt-32 pb-24 bg-[#070709] min-h-screen">
+      <SchemaMarkup type="Article" data={currentArticleData} />
       <Script
         id={`schema-breadcrumb-${slug}`}
         type="application/ld+json"

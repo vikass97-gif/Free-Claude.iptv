@@ -3,7 +3,7 @@ import { SITE_CONFIG, Plan } from "@/lib/config";
 import { FAQItem } from "@/lib/data";
 
 interface SEOProps {
-  type: "Organization" | "Product" | "FAQPage";
+  type: "Organization" | "Product" | "FAQPage" | "Article";
   data?: any;
 }
 
@@ -78,6 +78,29 @@ export default function SchemaMarkup({ type, data }: SEOProps) {
           "text": f.answer
         }
       }))
+    };
+  }
+
+  if (type === "Article") {
+    // Data expected: { title, description, datePublished, author, image }
+    const articleData: any = data;
+    schemaData = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": articleData.title,
+      "description": articleData.description,
+      "datePublished": articleData.datePublished,
+      "dateModified": articleData.dateModified,
+      "author": {
+        "@type": "Organization",
+        "name": SITE_CONFIG.name
+      },
+      "image": articleData.image,
+      "publisher": {
+        "@type": "Organization",
+        "name": SITE_CONFIG.name,
+        "logo": `${SITE_CONFIG.url}/logo.png`
+      }
     };
   }
 
