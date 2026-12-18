@@ -171,13 +171,7 @@ export default function PricingSection() {
                     href={waLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full py-4 px-4 rounded-xl font-black text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all duration-300 ${
-                      isPopular
-                        ? "bg-gradient-to-r from-[#d9a441] via-[#f0c978] to-[#f2813b] text-[#070709] hover:shadow-xl hover:shadow-[#d9a441]/30 hover:scale-[1.02]"
-                        : isTrial
-                        ? "bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold hover:scale-[1.02]"
-                        : "bg-white/10 hover:bg-white/20 border border-white/20 text-white"
-                    }`}
+                    className="w-full py-4 px-4 rounded-xl font-black text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all duration-300 bg-gradient-to-r from-[#d9a441] via-[#f0c978] to-[#f2813b] text-[#070709] hover:shadow-xl hover:shadow-[#d9a441]/30 hover:scale-[1.02]"
                   >
                     <Zap className="w-4 h-4 fill-current" />
                     <span>{isTrial ? "Request Free 24h Trial" : "Subscribe on WhatsApp"}</span>
